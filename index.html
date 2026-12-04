@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ben's Board</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1e26;
+    --card2: #21262f;
+    --text: #e8eaed;
+    --muted: #9aa3b0;
+    --green: #34c77b;
+    --amber: #f5b942;
+    --red: #e5604e;
+    --blue: #5b9cf5;
+    --purple: #a882e8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 16px 14px 32px;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  header { padding: 10px 4px 18px; }
+  h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
+  .date-line { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .summary {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #1c2733, #1a1e26);
+    border: 1px solid #2b3b4d;
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .summary strong { color: var(--blue); font-weight: 600; }
+
+  section { margin-top: 22px; }
+  .section-title {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.2px; color: var(--muted);
+    margin: 0 4px 10px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    border-left: 4px solid transparent;
+  }
+  .card.green  { border-left-color: var(--green); }
+  .card.amber  { border-left-color: var(--amber); }
+  .card.red    { border-left-color: var(--red); }
+  .card.blue   { border-left-color: var(--blue); }
+  .card.purple { border-left-color: var(--purple); }
+  .card.grey   { border-left-color: #4a5260; }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .item-title { font-size: 15.5px; font-weight: 600; }
+  .amount { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+  .amount.in { color: var(--green); }
+  .amount.out { color: var(--red); }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 2px 8px; border-radius: 20px; margin-top: 7px;
+  }
+  .todo-row { display: flex; align-items: center; gap: 11px; }
+  .checkbox {
+    width: 20px; height: 20px; border-radius: 6px;
+    border: 2px solid #3d4553; flex-shrink: 0;
+  }
+  .todo-row .item-title { font-weight: 500; }
+
+  .tag.done    { background: rgba(52,199,123,.15); color: var(--green); }
+  .tag.waiting { background: rgba(245,185,66,.14); color: var(--amber); }
+  .tag.action  { background: rgba(229,96,78,.15); color: var(--red); }
+  .tag.info    { background: rgba(91,156,245,.15); color: var(--blue); }
+
+  .footer {
+    margin-top: 26px; text-align: center;
+    color: var(--muted); font-size: 12.5px; line-height: 1.5;
+    padding: 0 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ben's Board</h1>
+  <div class="date-line">Friday 4 December 2026</div>
+  <div class="summary">
+    VEC pay lands <strong>Wed 9 Dec</strong>, rent's due the next day. Two VEC rosters are in play for next week and your Port Melbourne form is in. Nothing on fire.
+  </div>
+</header>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--green)"></span>Money in &amp; out</div>
+
+  <div class="card green">
+    <div class="row"><span class="item-title">VEC pay (election + 2 hub days)</span><span class="amount in">+$1,300</span></div>
+    <div class="meta">Lands Wed 9 Dec &middot; after tax, your estimate</div>
+    <span class="tag done">Incoming</span>
+  </div>
+
+  <div class="card red">
+    <div class="row"><span class="item-title">Rent</span><span class="amount out">-$557</span></div>
+    <div class="meta">Due Thu 10 Dec &middot; the day after pay lands</div>
+    <span class="tag action">Due this week</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Vodafone</span><span class="amount out">-$78</span></div>
+    <div class="meta">Hardship case open &middot; you asked for more time 25 Nov, outcome pending</div>
+    <span class="tag waiting">In hardship</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Afterpay</span><span class="amount out">-</span></div>
+    <div class="meta">Hardship applied &middot; $10 late fee waived, pause not yet confirmed</div>
+    <span class="tag waiting">In hardship</span>
+  </div>
+
+  <div class="card grey">
+    <div class="row"><span class="item-title">Ambulance (ARMA)</span><span class="amount out">$1,359.56</span></div>
+    <div class="meta">Payments on hold until 29 Jan 2027 &middot; nothing to do</div>
+    <span class="tag info">On hold</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Uber One + DashPass</span><span class="amount out">-</span></div>
+    <div class="meta">Both still active and retrying your card &middot; keep or cancel? Your call</div>
+    <span class="tag waiting">Decision pending</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--blue)"></span>Jobs in flight</div>
+
+  <div class="card green">
+    <div class="row"><span class="item-title">VEC &middot; Port Melbourne overnights</span></div>
+    <div class="meta">Form submitted. Shifts 8pm&ndash;4am, tonight through 12 Dec &middot; $41.66&ndash;$47.40/hr &middot; waiting on roster call-up</div>
+    <span class="tag done">Submitted</span>
+  </div>
+
+  <div class="card green">
+    <div class="row"><span class="item-title">VEC &middot; Broadmeadows hub</span></div>
+    <div class="meta">You're available Tue&ndash;Fri 8&ndash;11 Dec &middot; roster expected today or Monday</div>
+    <span class="tag waiting">Roster pending</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Swissport + Menzies (airport)</span></div>
+    <div class="meta">Both applications are ready &middot; just need the labouring CV uploaded from your phone</div>
+    <span class="tag action">Needs you</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Show Support (event crew)</span></div>
+    <div class="meta">Signup half-done &middot; your approved answers are ready to paste in</div>
+    <span class="tag action">Needs you</span>
+  </div>
+
+  <div class="card grey">
+    <div class="row"><span class="item-title">Astalty (remote support)</span></div>
+    <div class="meta">Applied 6 Oct &middot; no reply yet</div>
+    <span class="tag info">Waiting on them</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--red)"></span>To-do list</div>
+
+  <div class="card grey">
+    <div class="todo-row"><span class="checkbox"></span><span class="item-title">Repair the Garmin watch strap</span></div>
+    <div class="meta" style="margin-left:31px">On the list for ages &middot; tell me when it's done and I'll cross it off</div>
+  </div>
+
+  <div class="card grey">
+    <div class="todo-row"><span class="checkbox"></span><span class="item-title">New jeans / pants</span></div>
+    <div class="meta" style="margin-left:31px">Wardrobe update &middot; I can hunt for deals when you're ready</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--purple)"></span>Shopping list</div>
+
+  <div class="card purple">
+    <div class="todo-row"><span class="checkbox"></span><span class="item-title">Body wash</span></div>
+  </div>
+  <div class="card purple">
+    <div class="todo-row"><span class="checkbox"></span><span class="item-title">Washing detergent</span></div>
+  </div>
+  <div class="card grey">
+    <div class="meta" style="margin-top:0">Coles items roll into the next Wednesday cart automatically. Just message me to add anything.</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--amber)"></span>Emails to look at</div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Health Hub</span></div>
+    <div class="meta">New message, 3 Dec &middot; unread &middot; could be appointment-related</div>
+    <span class="tag action">Unread</span>
+  </div>
+
+  <div class="card blue">
+    <div class="row"><span class="item-title">SEEK &middot; Guest Services Agent</span></div>
+    <div class="meta">Flagged you as a "very strong applicant" &middot; casual, St Kilda Rd</div>
+    <span class="tag info">New lead</span>
+  </div>
+
+  <div class="card grey">
+    <div class="row"><span class="item-title">VEC Broadmeadows staff</span></div>
+    <div class="meta">Replied to your availability note &middot; roster coming, no reply needed</div>
+    <span class="tag info">FYI</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--green)"></span>Food &amp; shop</div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Coles sign-in expired</span></div>
+    <div class="meta">Needs a fresh SMS code before I can touch the cart &middot; send me the code next time one comes through</div>
+    <span class="tag action">Blocked</span>
+  </div>
+
+  <div class="card grey">
+    <div class="row"><span class="item-title">Next shop: small top-up</span></div>
+    <div class="meta">Per the Wednesday cycle &middot; plan first around specials, then cart to match</div>
+    <span class="tag info">On the cycle</span>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><span class="dot" style="background:var(--red)"></span>Life admin</div>
+
+  <div class="card grey">
+    <div class="row"><span class="item-title">Driver's licence card</span></div>
+    <div class="meta">VicRoads is sending it (you called 6 Nov) &middot; watch the letterbox</div>
+    <span class="tag waiting">In the mail</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Mould clean message to TJ</span></div>
+    <div class="meta">Drafted and ready &middot; waiting on your word: you send it or I do</div>
+    <span class="tag waiting">Your call</span>
+  </div>
+
+  <div class="card amber">
+    <div class="row"><span class="item-title">Apple ID billing block</span></div>
+    <div class="meta">App Store downloads blocked by an unpaid balance &middot; needs the balance cleared in Media &amp; Purchases</div>
+    <span class="tag action">Unresolved</span>
+  </div>
+
+  <div class="card grey">
+    <div class="row"><span class="item-title">Citizenship</span></div>
+    <div class="meta">Eligible ~March 2027 &middot; $595 fee &middot; parked while money's tight</div>
+    <span class="tag info">On the horizon</span>
+  </div>
+</section>
+
+<div class="footer">
+  Kept current by Instinct. You never maintain this page.<br>
+  It changes when your life does.
+</div>
+
+</body>
+</html>
