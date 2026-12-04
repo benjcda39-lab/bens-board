@@ -91,6 +91,19 @@
     color: var(--muted); font-size: 12.5px; line-height: 1.5;
     padding: 0 20px;
   }
+
+  .card.tap { cursor: pointer; }
+  .card.tap .item-title::after { content: " \203A"; color: var(--muted); }
+  #ov { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:10; }
+  #sheet { position:fixed; left:0; right:0; bottom:0; max-width:430px; margin:0 auto; background:#1a1e26;
+    border-radius:18px 18px 0 0; padding:18px 16px 26px; z-index:11; display:none; border-top:1px solid #2b3b4d; }
+  #sheet h2 { font-size:17px; margin-bottom:12px; }
+  .act { display:block; width:100%; text-align:left; background:var(--card2); color:var(--text); border:0;
+    border-radius:10px; padding:12px 14px; font-size:15px; margin-bottom:8px; text-decoration:none; }
+  #sheet textarea { width:100%; background:#0f1115; color:var(--text); border:1px solid #333b48; border-radius:10px;
+    padding:10px; font-size:15px; font-family:inherit; margin:6px 0 8px; }
+  .act.send { background:var(--blue); color:#fff; font-weight:600; text-align:center; }
+  .close { color:var(--muted); text-align:center; font-size:14px; margin-top:6px; }
 </style>
 </head>
 <body>
@@ -276,5 +289,48 @@
   It changes when your life does.
 </div>
 
+
+<div id="ov"></div>
+<div id="sheet"><h2 id="st"></h2><div id="acts"></div>
+<textarea id="free" rows="2" placeholder="Or ask for something specific..."></textarea>
+<a class="act send" id="go" href="#">Send request</a><a class="close" id="em" style="display:block" href="#">Not on iPhone? Email it instead</a><div class="close" id="x">Close</div></div>
+<script>
+var NUM="+16505097953";
+var BY={
+ "Money in & out":["Mark as paid","Remind me before it's due","What should I pay first?"],
+ "Jobs in flight":["Chase this up","Draft a follow-up","Mark as done","Remove from list"],
+ "To-do list":["Mark done","Find options for me","Remind me this weekend"],
+ "Shopping list":["Add to next Coles shop","Find the cheapest","Mark bought"],
+ "Emails to look at":["Draft a reply","Summarise it","Mark handled"],
+ "Food & shop":["Sort this out","Build this week's plan","Add something to the list"],
+ "Life admin":["Chase this up","Draft a message","Mark done"]
+};
+function link(body){return "sms:"+NUM+"?&body="+encodeURIComponent(body);}
+var cur="",sec="";
+function build(){
+  var f=document.getElementById("free").value.trim();
+  var b="Ben's Board - "+cur+": "+(f||"(what should I do with this?)");document.getElementById("go").href=link(b);document.getElementById("em").href="mailto:patjs7@mail.instinct.com?subject="+encodeURIComponent("Ben's Board: "+cur)+"&body="+encodeURIComponent(b);
+}
+document.querySelectorAll("section").forEach(function(se){
+  var t=se.querySelector(".section-title").textContent.trim();
+  se.querySelectorAll(".card").forEach(function(c){
+    var it=c.querySelector(".item-title"); if(!it) return;
+    c.classList.add("tap");
+    c.addEventListener("click",function(){
+      cur=it.textContent.trim(); sec=t;
+      document.getElementById("st").textContent=cur;
+      var h="";(BY[t]||["Do something"]).forEach(function(a){
+        h+='<a class="act" href="'+link("Ben's Board - "+cur+": "+a)+'">'+a+'</a>';});
+      document.getElementById("acts").innerHTML=h;
+      document.getElementById("free").value="";build();
+      document.getElementById("ov").style.display="block";
+      document.getElementById("sheet").style.display="block";
+    });
+  });
+});
+document.getElementById("free").addEventListener("input",build);
+function shut(){document.getElementById("ov").style.display="none";document.getElementById("sheet").style.display="none";}
+document.getElementById("ov").onclick=shut;document.getElementById("x").onclick=shut;
+</script>
 </body>
 </html>
